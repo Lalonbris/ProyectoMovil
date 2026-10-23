@@ -8,13 +8,17 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.graphics.Color
+import androidx.navigation.NavController
+import androidx.navigation.compose.currentBackStackEntryAsState
 
 @Composable
-fun BarraNavegacionInferior(
-    pantallaActual: String,              // Recibe la pantalla visible actual
-    onCambiarPantalla: (String) -> Unit  // Función para avisar qué pantalla se seleccionó
-) {
+fun BarraNavegacionInferior(navController: NavController) {
+    // Detecta la ruta activa para resaltar el botón correspondiente
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val rutaActual = navBackStackEntry?.destination?.route
+
     NavigationBar(
         containerColor = Color.White
     ) {
@@ -22,20 +26,24 @@ fun BarraNavegacionInferior(
         NavigationBarItem(
             icon = { Icon(Icons.Default.Search, contentDescription = "Buscar") },
             label = { Text("Buscar") },
-            // Se resalta el botón solo si estamos en la pantalla "buscador"
-            selected = pantallaActual == "buscador",
-            // Al presionar, envía la orden "buscador" a la pantalla principal
-            onClick = { onCambiarPantalla("buscador") }
+            selected = rutaActual == "lista",
+            onClick = {
+                navController.navigate("lista") {
+                    popUpTo("lista") { inclusive = true }
+                }
+            }
         )
 
         // Botón 2: Mi Local
         NavigationBarItem(
             icon = { Icon(Icons.Default.Store, contentDescription = "Mi Local") },
             label = { Text("Mi Local") },
-            // Se resalta el botón solo si estamos en la pantalla "mi_local"
-            selected = pantallaActual == "mi_local",
-            // Al presionar, envía la orden "mi_local" a la pantalla principal
-            onClick = { onCambiarPantalla("mi_local") }
+            selected = rutaActual == "mi_local",
+            onClick = {
+                navController.navigate("mi_local") {
+                    popUpTo("lista")
+                }
+            }
         )
     }
 }

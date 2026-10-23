@@ -4,14 +4,19 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
 import com.example.proyecto.components.BarraNavegacionInferior
 import com.example.proyecto.screens.ListaTalleres
 import com.example.proyecto.screens.PantallaDetalleLocal
+import com.example.proyecto.screens.PantallaLogin
 import com.example.proyecto.screens.PantallaMiLocal
 
 class MainActivity : ComponentActivity() {
@@ -26,30 +31,45 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 fun PantallaPrincipal() {
-    // 1. Variable de estado: Guarda el nombre de la pantalla visible actual
-    var pantallaActual by remember { mutableStateOf("buscador") }
+    // 1. Controlador de navegación principal
+    val navController = rememberNavController()
+
+    // 2. Estado de la ruta actual para saber si ocultar la barra inferior en login
+    val navBackStackEntry by navController.currentBackStackEntryAsState()
+    val rutaActual = navBackStackEntry?.destination?.route
 
     Scaffold(
-        // 2. Barra inferior: Muestra los botones y recibe la función para cambiar el estado
+        // Oculta la barra si estamos en la pantalla "login"
         bottomBar = {
-            BarraNavegacionInferior(
-                pantallaActual = pantallaActual,
-                // Al hacer clic en un botón, actualiza el valor de pantallaActual
-                onCambiarPantalla = { nuevaPantalla -> pantallaActual = nuevaPantalla }
-            )
+            if (rutaActual != "login") {
+                BarraNavegacionInferior(navController = navController)
+            }
         }
     ) { paddingValues ->
-        // 3. Contenedor principal: Decide qué pantalla mostrar según la variable pantallaActual
-        Box(modifier = Modifier.padding(paddingValues)) {
-            when (pantallaActual) {
-                // Si vale "buscador", muestra la lista de talleres
-                "buscador" -> ListaTalleres(onTallerClick = { pantallaActual = "detalle" })
+        // 3. Mapa de rutas con NavHost
+        NavHost(
+            navController = navController,
+            startDestination = "login",
+            modifier = Modifier.padding(paddingValues)
+        ) {
+            // Ruta 1: Login
+            composable("login") {
+                PantallaLogin(navController = navController)
+            }
 
-                // Si vale "detalle", muestra la pantalla del detalle del local
-                "detalle" -> PantallaDetalleLocal()
+            // Ruta 2: Lista de talleres (Buscar)
+            composable("lista") {
+                ListaTalleres(navController = navController)
+            }
 
-                // Si vale "mi_local", muestra la pantalla de mi local
-                "mi_local" -> PantallaMiLocal()
+            // Ruta 3: Detalle del local
+            composable("detalle") {
+                PantallaDetalleLocal(navController = navController)
+            }
+
+            // Ruta 4: Mi Local
+            composable("mi_local") {
+                PantallaMiLocal(navController = navController)
             }
         }
     }

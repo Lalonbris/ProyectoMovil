@@ -5,11 +5,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import com.example.proyecto.components.Buscador
 import com.example.proyecto.components.TarjetaTaller
 
 @Composable
-fun ListaTalleres(onTallerClick: () -> Unit = {}) {
+fun ListaTalleres(navController: NavController) {
     // Lista principal de talleres
     LazyColumn(
         modifier = Modifier
@@ -27,7 +28,7 @@ fun ListaTalleres(onTallerClick: () -> Unit = {}) {
                 nombre = "Creaciones",
                 descripcion = "Suéter tejido fino, cárdigans...",
                 distancia = "A 5 min caminando",
-                alHacerClic = onTallerClick
+                alHacerClic = { navController.navigate("detalle") }
             )
         }
     }
