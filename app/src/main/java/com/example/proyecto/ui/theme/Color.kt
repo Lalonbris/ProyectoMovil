@@ -2,10 +2,26 @@ package com.example.proyecto.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
-val PurpleGrey80 = Color(0xFFCCC2DC)
-val Pink80 = Color(0xFFEFB8C8)
+val PrimaryBlue = Color(0xFF1E40AF)
+val PrimaryLightBlue = Color(0xFF3B82F6)
+val AccentTeal = Color(0xFF0D9488)
+val AccentEmerald = Color(0xFF059669)
 
-val Purple40 = Color(0xFF6650a4)
-val PurpleGrey40 = Color(0xFF625b71)
-val Pink40 = Color(0xFF7D5260)
+val BackgroundSlate = Color(0xFFF8FAFC)
+val SurfaceWhite = Color(0xFFFFFFFF)
+val SurfaceVariantLight = Color(0xFFF1F5F9)
+
+val TextPrimaryDark = Color(0xFF0F172A)
+val TextSecondarySlate = Color(0xFF475569)
+val TextMutedGray = Color(0xFF94A3B8)
+
+val BorderLight = Color(0xFFE2E8F0)
+
+val BadgeGreenBg = Color(0xFFDCFCE7)
+val BadgeGreenText = Color(0xFF15803D)
+
+val BadgeAmberBg = Color(0xFFFEF3C7)
+val BadgeAmberText = Color(0xFFB45309)
+
+val BadgeBlueBg = Color(0xFFEEF2FF)
+val BadgeBlueText = Color(0xFF1E40AF)

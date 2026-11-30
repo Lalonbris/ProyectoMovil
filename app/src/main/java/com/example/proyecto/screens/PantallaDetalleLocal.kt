@@ -1,185 +1,278 @@
 package com.example.proyecto.screens
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import com.example.proyecto.R
+import com.example.proyecto.components.ImagenConRespaldo
+import com.example.proyecto.components.MapaInteractivoOsm
+import com.example.proyecto.model.LocalEntity
+import com.example.proyecto.model.ProductoEntity
+import com.example.proyecto.ui.theme.*
 
 @Composable
-fun PantallaDetalleLocal(navController: NavController? = null) {
+fun PantallaDetalleLocal(
+    local: LocalEntity,
+    productosDelLocal: List<ProductoEntity>,
+    textoApiRuta: String,
+    alAlternarRuta: () -> Unit,
+    alRegresar: () -> Unit,
+    mostrarBotonRegresar: Boolean = true
+) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .background(Color(0xFFF7F9FB))
+            .background(BackgroundSlate)
             .verticalScroll(rememberScrollState())
-            .padding(top = 40.dp, bottom = 24.dp, start = 16.dp, end = 16.dp)
+            .padding(16.dp)
     ) {
-
-        // Sección 1: Título de la pantalla
         Row(
             verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
             modifier = Modifier.fillMaxWidth()
         ) {
+            if (mostrarBotonRegresar) {
+                IconButton(onClick = alRegresar) {
+                    Icon(
+                        imageVector = Icons.AutoMirrored.Filled.ArrowBack,
+                        contentDescription = stringResource(R.string.regresar),
+                        tint = PrimaryBlue
+                    )
+                }
+            } else {
+                Spacer(modifier = Modifier.width(48.dp))
+            }
+
             Text(
-                text = "Detalle Del Local",
-                fontWeight = FontWeight.Bold,
-                fontSize = 20.sp,
-                color = Color.Black
+                text = stringResource(R.string.detalle_local_titulo),
+                fontWeight = FontWeight.ExtraBold,
+                fontSize = 18.sp,
+                color = TextPrimaryDark
             )
+            Spacer(modifier = Modifier.width(48.dp))
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(8.dp))
 
-        // Sección 2: Estado y puesto
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
-            Box(
-                modifier = Modifier
-                    .background(Color(0xFFD1FAE5), shape = RoundedCornerShape(16.dp))
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = BadgeGreenBg,
+                contentColor = BadgeGreenText
             ) {
-                Text("ABIERTO HOY", fontSize = 12.sp, color = Color(0xFF065F46), fontWeight = FontWeight.Bold)
-            }
-            Box(
-                modifier = Modifier
-                    .background(Color(0xFFFFEDD5), shape = RoundedCornerShape(16.dp))
-                    .padding(horizontal = 12.dp, vertical = 4.dp)
-            ) {
-                Text("Puesto #42", fontSize = 12.sp, color = Color(0xFF9A3412), fontWeight = FontWeight.Bold)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(8.dp))
-
-        Text(
-            text = "Creaciones El Sur",
-            fontWeight = FontWeight.Bold,
-            fontSize = 26.sp,
-            color = Color.Black
-        )
-        Text(
-            text = "Fabricantes de suéter de punto y tejido fino",
-            fontSize = 14.sp,
-            color = Color.DarkGray
-        )
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Sección 3: Catálogo
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(180.dp)
-                .background(Color.LightGray, shape = RoundedCornerShape(12.dp))
-                .clip(RoundedCornerShape(12.dp))
-        ) {
-            Image(
-                painter = painterResource(id = R.drawable.ic_launcher_background),
-                contentDescription = "Imagen del Local",
-                contentScale = ContentScale.Crop,
-                modifier = Modifier.fillMaxSize()
-            )
-            Box(
-                modifier = Modifier
-                    .align(Alignment.BottomEnd)
-                    .padding(8.dp)
-                    .background(Color.Black.copy(alpha = 0.7f), shape = RoundedCornerShape(8.dp))
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
-            ) {
-                Text("Catálogo 2025", color = Color.White, fontSize = 12.sp)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Sección 4: Horario y ubicación
-        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .background(Color.White, shape = RoundedCornerShape(12.dp))
-                    .padding(12.dp)
-            ) {
-                Text("Horario", color = Color.Gray, fontSize = 14.sp)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text("08:00 a 16:00", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("Miércoles a Lunes", color = Color.Gray, fontSize = 12.sp)
-            }
-
-            Column(
-                modifier = Modifier
-                    .weight(1f)
-                    .background(Color.White, shape = RoundedCornerShape(12.dp))
-                    .padding(12.dp)
-            ) {
-                Text("Ubicación", color = Color.Gray, fontSize = 14.sp)
-                Spacer(modifier = Modifier.height(4.dp))
-                Text("Pasillo 4, Puerta C", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                Text("Tianguis Textil Central", color = Color.Gray, fontSize = 12.sp)
-            }
-        }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Sección 5: Mapa de recorrido
-        Text("Mapa del Recorrido", fontWeight = FontWeight.Bold, fontSize = 16.sp)
-        Spacer(modifier = Modifier.height(8.dp))
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(150.dp)
-                .background(Color(0xFFE5E7EB), shape = RoundedCornerShape(12.dp)),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 Text(
-                    text = "Aquí va el mapa",
-                    fontWeight = FontWeight.Bold,
-                    fontSize = 18.sp,
-                    color = Color.DarkGray
-                )
-                Text(
-                    text = "Módulo interactivo GPS / Croquis del Tianguis",
+                    text = stringResource(R.string.abierto_hoy),
                     fontSize = 12.sp,
-                    color = Color.Gray,
-                    textAlign = TextAlign.Center
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                )
+            }
+
+            Surface(
+                shape = RoundedCornerShape(12.dp),
+                color = BadgeAmberBg,
+                contentColor = BadgeAmberText
+            ) {
+                Text(
+                    text = local.pasilloCalle,
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.Bold,
+                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
                 )
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(12.dp))
 
-        // Sección 6: Botón de la tienda
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(Color(0xFF1E3A8A), shape = RoundedCornerShape(12.dp))
-                .padding(vertical = 16.dp),
-            contentAlignment = Alignment.Center
+        Text(
+            text = local.nombre,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 26.sp,
+            color = TextPrimaryDark
+        )
+        Text(
+            text = local.descripcion,
+            fontSize = 14.sp,
+            color = TextSecondarySlate
+        )
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Surface(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(14.dp),
+            color = BadgeBlueBg,
+            border = BorderStroke(1.dp, Color(0xFFC7D2FE))
         ) {
             Text(
-                text = "IR A LA TIENDA",
-                color = Color.White,
+                text = textoApiRuta,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = BadgeBlueText,
+                modifier = Modifier.padding(14.dp)
+            )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(160.dp),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, BorderLight),
+            elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        ) {
+            ImagenConRespaldo(
+                rutaImagen = local.imagenRuta,
+                contentDescription = local.nombre,
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+
+        Spacer(modifier = Modifier.height(14.dp))
+
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Card(
+                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+                border = BorderStroke(1.dp, BorderLight),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(stringResource(R.string.horario), color = TextMutedGray, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(local.horario, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextPrimaryDark)
+                }
+            }
+
+            Card(
+                modifier = Modifier.weight(1f),
+                shape = RoundedCornerShape(16.dp),
+                colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+                border = BorderStroke(1.dp, BorderLight),
+                elevation = CardDefaults.cardElevation(defaultElevation = 1.dp)
+            ) {
+                Column(modifier = Modifier.padding(14.dp)) {
+                    Text(stringResource(R.string.ubicacion), color = TextMutedGray, fontSize = 12.sp, fontWeight = FontWeight.Medium)
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(local.pasilloCalle, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextPrimaryDark)
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        Text(
+            text = stringResource(R.string.escaparate_expres),
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            color = TextPrimaryDark
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        if (productosDelLocal.isEmpty()) {
+            Text(
+                text = stringResource(R.string.detalle_sin_prendas),
+                fontSize = 13.sp,
+                color = TextMutedGray,
+                modifier = Modifier.padding(vertical = 4.dp)
+            )
+        } else {
+            productosDelLocal.forEach { prenda ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 4.dp),
+                    shape = RoundedCornerShape(12.dp),
+                    colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+                    border = BorderStroke(1.dp, BorderLight)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(14.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                            ImagenConRespaldo(
+                                rutaImagen = prenda.imagenRuta,
+                                contentDescription = prenda.nombrePrenda,
+                                modifier = Modifier.size(44.dp).clip(RoundedCornerShape(8.dp))
+                            )
+                            Text(prenda.nombrePrenda, fontWeight = FontWeight.SemiBold, color = TextPrimaryDark)
+                        }
+                        Text(prenda.precioMayoreo, fontWeight = FontWeight.Bold, color = AccentEmerald)
+                    }
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(18.dp))
+
+        Text(
+            text = stringResource(R.string.mapa_recorrido),
+            fontWeight = FontWeight.Bold,
+            fontSize = 16.sp,
+            color = TextPrimaryDark
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+
+        Surface(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(200.dp),
+            shape = RoundedCornerShape(16.dp),
+            shadowElevation = 2.dp,
+            border = BorderStroke(1.dp, BorderLight)
+        ) {
+            MapaInteractivoOsm(
+                locales = listOf(local),
+                modifier = Modifier.fillMaxSize()
+            )
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
+
+        Button(
+            onClick = alAlternarRuta,
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = if (local.enMiRuta) AccentEmerald else PrimaryBlue
+            ),
+            shape = RoundedCornerShape(16.dp),
+            elevation = ButtonDefaults.buttonElevation(defaultElevation = 2.dp)
+        ) {
+            Text(
+                text = if (local.enMiRuta) stringResource(R.string.guardado_en_mi_ruta) else stringResource(R.string.agregar_a_mi_ruta),
                 fontWeight = FontWeight.Bold,
-                fontSize = 16.sp
+                fontSize = 15.sp,
+                color = Color.White
             )
         }
     }

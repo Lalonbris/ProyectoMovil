@@ -1,88 +1,102 @@
 package com.example.proyecto.components
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.AddLocationAlt
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.proyecto.R
+import com.example.proyecto.ui.theme.*
 
 @Composable
 fun TarjetaTaller(
     nombre: String,
     descripcion: String,
     distancia: String,
-    alHacerClic: () -> Unit
+    enMiRuta: Boolean = false,
+    imagenRuta: String = "",
+    alHacerClicTarjeta: () -> Unit = {},
+    alHacerClicRuta: () -> Unit = {},
+    modifier: Modifier = Modifier
 ) {
-    Row(
-        modifier = Modifier
+    Card(
+        modifier = modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp, horizontal = 16.dp)
-            .background(
-                color = Color(0xFFF3F4F6),
-                shape = RoundedCornerShape(8.dp)
-            )
-            .padding(12.dp)
-            .clickable(onClick = alHacerClic)
+            .padding(vertical = 6.dp, horizontal = 16.dp)
+            .clickable { alHacerClicTarjeta() },
+        colors = CardDefaults.cardColors(containerColor = SurfaceWhite),
+        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, BorderLight)
     ) {
-        // Imagen del taller
-        Image(
-            painter = painterResource(id = R.drawable.ic_launcher_background),
-            contentDescription = "Imagen del taller",
-            contentScale = ContentScale.Crop,
+        Row(
             modifier = Modifier
-                .size(80.dp)
-                .background(
-                    color = Color.LightGray,
-                    shape = RoundedCornerShape(8.dp)
-                )
-                .clip(RoundedCornerShape(8.dp))
-        )
-
-        Spacer(modifier = Modifier.width(12.dp))
-
-        // Información principal
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = nombre,
-                fontWeight = FontWeight.Bold,
-                fontSize = 18.sp,
-                color = Color(0xFF00236F)
-            )
-            Text(
-                text = descripcion,
-                fontSize = 14.sp,
-                color = Color.DarkGray,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            // Etiqueta de distancia
-            Box(
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            ImagenConRespaldo(
+                rutaImagen = imagenRuta,
+                contentDescription = nombre,
                 modifier = Modifier
-                    .background(
-                        color = Color(0xFFE5E7EB),
-                        shape = RoundedCornerShape(4.dp)
-                    )
-                    .padding(horizontal = 8.dp, vertical = 4.dp)
-            ) {
+                    .size(76.dp)
+                    .clip(RoundedCornerShape(12.dp))
+                    .background(SurfaceVariantLight)
+            )
+
+            Spacer(modifier = Modifier.width(14.dp))
+
+            Column(modifier = Modifier.weight(1f)) {
                 Text(
-                    text = distancia,
-                    fontSize = 12.sp,
-                    color = Color.Black
+                    text = nombre,
+                    fontWeight = FontWeight.Bold,
+                    fontSize = 17.sp,
+                    color = TextPrimaryDark
+                )
+                Text(
+                    text = descripcion,
+                    fontSize = 13.sp,
+                    color = TextSecondarySlate,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+
+                Spacer(modifier = Modifier.height(8.dp))
+
+                Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = BadgeAmberBg,
+                    contentColor = BadgeAmberText
+                ) {
+                    Text(
+                        text = distancia,
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)
+                    )
+                }
+            }
+
+            IconButton(
+                onClick = alHacerClicRuta,
+                modifier = Modifier.size(40.dp)
+            ) {
+                Icon(
+                    imageVector = if (enMiRuta) Icons.Default.CheckCircle else Icons.Default.AddLocationAlt,
+                    contentDescription = "Agregar a Mi Ruta",
+                    tint = if (enMiRuta) AccentEmerald else PrimaryBlue,
+                    modifier = Modifier.size(26.dp)
                 )
             }
         }

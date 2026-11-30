@@ -5,11 +5,20 @@ import androidx.room.Database
 import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.example.proyecto.model.LocalEntity
+import com.example.proyecto.model.MultimediaEntity
+import com.example.proyecto.model.NotificacionEntity
 import com.example.proyecto.model.ProductoEntity
+import com.example.proyecto.model.UsuarioEntity
 
 @Database(
-    entities = [LocalEntity::class, ProductoEntity::class],
-    version = 1,
+    entities = [
+        LocalEntity::class,
+        ProductoEntity::class,
+        MultimediaEntity::class,
+        NotificacionEntity::class,
+        UsuarioEntity::class
+    ],
+    version = 4,
     exportSchema = false
 )
 abstract class AppDatabase : RoomDatabase() {
@@ -26,13 +35,14 @@ abstract class AppDatabase : RoomDatabase() {
                     context.applicationContext,
                     AppDatabase::class.java,
                     "ruta_textil_db"
-                ).build()
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
                 INSTANCE = instance
                 instance
             }
         }
 
-        // Datos iniciales con coordenadas reales del corredor textil Uriangato - Moroleón
         suspend fun precargarDatosIniciales(dao: RutaDao) {
             if (dao.contarLocales() == 0) {
                 val localesIniciales = listOf(
